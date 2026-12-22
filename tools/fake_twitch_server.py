@@ -345,14 +345,16 @@ class FakeTwitchServer:
                 continue
             if channel not in self.channels:
                 continue  # Twitch quietly drops JOINs for channels that do not exist
-            with self._changed:  # count the bot in before it hears 366, so chat can reach it right away
+            # Hold the lock while answering: say() then waits, so chat never lands between JOIN and 366
+            # (a bot still waiting for 366 would skip it), and nobody sees 366 before the bot is counted in.
+            with self._changed:
                 client.channels.add(channel)
                 self._joins[channel] = self._joins.get(channel, 0) + 1
+                client.send_line(f":{nick}!{nick}@{nick}.{SERVER_NAME} JOIN #{channel}")
+                client.send_line(f":{nick}.{SERVER_NAME} 353 {nick} = #{channel} :{nick}")
+                client.send_line(f":{nick}.{SERVER_NAME} 366 {nick} #{channel} :End of /NAMES list")
                 self._changed.notify_all()
             self.on_event(f"bot #{client.number} joined #{channel}")
-            client.send_line(f":{nick}!{nick}@{nick}.{SERVER_NAME} JOIN #{channel}")
-            client.send_line(f":{nick}.{SERVER_NAME} 353 {nick} = #{channel} :{nick}")
-            client.send_line(f":{nick}.{SERVER_NAME} 366 {nick} #{channel} :End of /NAMES list")
             if "twitch.tv/commands" in client.caps:
                 client.send_line(self._with_tags(client, self._userstate(nick), f":{SERVER_NAME} USERSTATE #{channel}"))
                 roomstate = {"room-id": "1000", "slow": "0"}

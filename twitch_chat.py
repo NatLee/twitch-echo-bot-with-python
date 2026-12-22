@@ -2,7 +2,8 @@
 
 Twitch chat is an IRC server: you open a connection, send short text commands,
 and Twitch sends text lines back. This file does that by hand, so you can see
-every step. Read it from top to bottom; each STEP matches a section of the README.
+every step. Read it from top to bottom; each STEP matches a section of
+docs/how-twitch-chat-works.md.
 
     STEP 1  open a connection (TLS) ............ TwitchChat._open_socket
     STEP 2  ask for Twitch's extra features .... TwitchChat._request_capabilities
@@ -299,7 +300,7 @@ class LineBuffer:
 # ----- STEP 6: the parts of one line --------------------------------------------------
 @dataclass(frozen=True)
 class IrcMessage:
-    """One IRC line, split into its four parts. See the picture in the README.
+    """One IRC line, split into its four parts. See the picture in docs/how-twitch-chat-works.md.
 
     @badge-info=;display-name=Alice;... :alice!alice@alice.tmi.twitch.tv PRIVMSG #demo :hi: there
     |------------- tags --------------| |------------ prefix ------------| |command| |params----|

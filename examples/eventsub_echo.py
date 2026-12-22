@@ -141,7 +141,7 @@ class EchoBot:
         scopes = self.api.validate()
         missing = [scope for scope in REQUIRED_SCOPES if scope not in scopes]
         if missing:
-            raise TwitchAPIError(f"the token is missing the scopes {missing}; get a new one (README: Get a token)")
+            raise TwitchAPIError(f"the token is missing the scopes {missing}; get a new one (docs/running-on-twitch.md)")
         if self.api.login != self.settings.bot_name.lower():
             log.warning("the token belongs to %s, not TWITCH_BOT_NAME=%s", self.api.login, self.settings.bot_name)
         self.broadcaster_id = self.api.user_id_of(self.settings.channel)
