@@ -20,7 +20,7 @@ ENV_FILE = Path(__file__).with_name(".env")
 REQUIRED = {
     "TWITCH_CHANNEL": "the channel to join, e.g. your own login name",
     "TWITCH_BOT_NAME": "the login name of the bot account",
-    "TWITCH_OAUTH_TOKEN": "a user access token of the bot account (see README: Get a token)",
+    "TWITCH_OAUTH_TOKEN": "a user access token of the bot account (see docs/running-on-twitch.md)",
 }
 FALSE_WORDS = {"0", "false", "no", "off"}
 

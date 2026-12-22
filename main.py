@@ -3,7 +3,7 @@
     python main.py           # settings come from .env (copy .env.example)
     python main.py --debug   # also print every raw IRC line (the token is hidden)
 
-How it works is explained step by step in twitch_chat.py and the README.
+How it works is explained step by step in twitch_chat.py and docs/how-twitch-chat-works.md.
 """
 
 from __future__ import annotations
